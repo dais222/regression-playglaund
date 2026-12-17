@@ -1,42 +1,42 @@
 # Regression Playground
 
-散布図に点を打ったり、点をドラッグして動かしたりすると、回帰直線・平均・中央値・決定係数がリアルタイムに変わるサンドボックスです。外れ値を1つ動かすだけで回帰直線が大きく引っ張られる様子を、手で触って確かめられます。
+An interactive sandbox for building intuition about simple linear regression. Click to add points to a scatter plot, or drag them around, and watch the regression line, means, medians, and R² update in real time. Drag a single outlier and see how hard it can pull the least-squares line.
 
-## 操作方法
+## Controls
 
-| 操作 | 動作 |
+| Action | Effect |
 | --- | --- |
-| クリック | 点を追加（押したままドラッグで位置調整） |
-| ドラッグ | 点を移動 |
-| 右クリック / Shift+クリック | 点を削除（タッチ端末では「削除モード」ボタン） |
-| ⌘Z / Ctrl+Z | 元に戻す |
+| Click | Add a point (keep holding to drag it into place) |
+| Drag | Move a point |
+| Right-click / Shift+click | Delete a point (on touch devices, use the "削除モード" (delete mode) button) |
+| ⌘Z / Ctrl+Z | Undo |
 
-## 表示される統計量
+## What it shows
 
-- 回帰直線（最小二乗法）と回帰式
-- x・y それぞれの平均・中央値・標準偏差
-- 傾き・切片・相関係数 r・決定係数 R²
-- 残差（表示切り替え可）
-- ドラッグ前の回帰直線（比較用）
+- Least-squares regression line and its equation
+- Mean, median, and standard deviation of x and y
+- Slope, intercept, correlation coefficient r, and coefficient of determination R²
+- Residuals (toggleable)
+- The regression line from before the current drag, for comparison
 
-## ローカルで動かす
+## Running locally
 
-ビルドは不要です。`index.html` をブラウザで開くだけで動きます。
+No build step. Open `index.html` in a browser.
 
-## GitHub Pages で公開する
+## Deploying to GitHub Pages
 
-1. このリポジトリを GitHub にプッシュする
-2. リポジトリの **Settings → Pages** を開く
-3. **Source** で「Deploy from a branch」、ブランチを `main`、フォルダを `/ (root)` にして保存する
+1. Push this repository to GitHub.
+2. Open **Settings → Pages** in the repository.
+3. Under **Source**, choose "Deploy from a branch", select the `main` branch and the `/ (root)` folder, then save.
 
-数分後に `https://<ユーザー名>.github.io/<リポジトリ名>/` で公開されます。
+After a few minutes the site will be available at `https://<username>.github.io/<repository>/`.
 
-## 構成
+## Structure
 
 ```
-index.html   レイアウト
-style.css    スタイル
-app.js       統計計算・描画・操作
+index.html   Layout
+style.css    Styles
+app.js       Statistics, rendering, and interaction
 ```
 
-外部ライブラリには依存していません（素の JavaScript と Canvas のみ）。
+No external dependencies: plain JavaScript and the Canvas API.
