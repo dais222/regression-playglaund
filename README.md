@@ -27,11 +27,12 @@ No build step. Open `index.html` in a browser.
 
 ## Deploying to GitHub Pages
 
-1. Push this repository to GitHub.
-2. Open **Settings → Pages** in the repository.
-3. Under **Source**, choose "Deploy from a branch", select the `main` branch and the `/ (root)` folder, then save.
+Deployment is automated via GitHub Actions (`.github/workflows/deploy.yml`). Every push to `main` triggers a deploy.
 
-After a few minutes the site will be available at `https://<username>.github.io/<repository>/`.
+To set it up in a fork:
+
+1. Open **Settings → Pages** in the repository.
+2. Under **Source**, choose **GitHub Actions** and save.
 
 ## Structure
 
