@@ -1,5 +1,7 @@
 # Regression Playground
 
+**Live:** https://dais222.github.io/regression-playglaund/
+
 An interactive sandbox for building intuition about simple linear regression. Click to add points to a scatter plot, or drag them around, and watch the regression line, means, medians, and R² update in real time. Drag a single outlier and see how hard it can pull the least-squares line.
 
 ## Controls
