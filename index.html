@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regression Playground</title>
+  <meta name="description" content="散布図に点を打ったり動かしたりすると、回帰直線・平均・中央値・決定係数がリアルタイムに変わるサンドボックス" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Regression Playground</h1>
+    <p class="help">
+      <b>クリック</b>で点を追加 ／ <b>ドラッグ</b>で移動 ／ <b>右クリック</b>・<b>Shift+クリック</b>で削除 ／ <b>⌘Z</b>・<b>Ctrl+Z</b>で元に戻す
+    </p>
+  </header>
+
+  <main>
+    <section class="plot-card">
+      <canvas id="plot" aria-label="散布図"></canvas>
+      <div class="toolbar">
+        <button id="btn-random">ランダム生成</button>
+        <button id="btn-outlier">外れ値を追加</button>
+        <button id="btn-undo">元に戻す</button>
+        <button id="btn-clear">クリア</button>
+        <button id="btn-erase" aria-pressed="false">削除モード</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>表示</h2>
+      <div class="toggles">
+        <label><input type="checkbox" data-show="reg" checked /><span class="sw sw-reg"></span>回帰直線</label>
+        <label><input type="checkbox" data-show="mean" checked /><span class="sw sw-mean"></span>平均</label>
+        <label><input type="checkbox" data-show="median" checked /><span class="sw sw-median"></span>中央値</label>
+        <label><input type="checkbox" data-show="resid" /><span class="sw sw-resid"></span>残差</label>
+        <label><input type="checkbox" data-show="ghost" checked /><span class="sw sw-ghost"></span>ドラッグ前の直線</label>
+      </div>
+
+      <h2>要約統計 <span class="n">n = <span id="s-n">0</span></span></h2>
+      <table class="stats">
+        <thead><tr><th></th><th>x</th><th>y</th></tr></thead>
+        <tbody>
+          <tr><th><span class="dot c-mean"></span>平均</th><td id="s-mx">—</td><td id="s-my">—</td></tr>
+          <tr><th><span class="dot c-median"></span>中央値</th><td id="s-medx">—</td><td id="s-medy">—</td></tr>
+          <tr><th>標準偏差</th><td id="s-sdx">—</td><td id="s-sdy">—</td></tr>
+        </tbody>
+      </table>
+
+      <h2>回帰 <span class="eq" id="s-eq"></span></h2>
+      <dl class="reg">
+        <div><dt>傾き</dt><dd id="s-slope">—</dd></div>
+        <div><dt>切片</dt><dd id="s-intercept">—</dd></div>
+        <div><dt>相関係数 r</dt><dd id="s-r">—</dd></div>
+        <div><dt>決定係数 R²</dt><dd id="s-r2">—</dd></div>
+      </dl>
+      <div class="bar" title="決定係数 R²"><div class="bar-fill" id="s-r2bar"></div></div>
+      <p class="note">● の十字は平均点 (x̄, ȳ)。回帰直線は必ずここを通ります。</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
